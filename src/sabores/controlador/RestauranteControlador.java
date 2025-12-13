@@ -27,9 +27,7 @@ import sabores.prototype.ComboMarino;
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * Controlador GRASP: coordina registro, listado y atención de pedidos.
- */
+/* Controlador GRASP: coordina registro, listado y atención de pedidos.*/
 public class RestauranteControlador {
 
     private PedidoService pedidoService = new PedidoService();
@@ -69,11 +67,10 @@ public class RestauranteControlador {
         );
     }
 
-    /**
-     * Registrar pedido manualmente (Factory + Builder + Observer)
-     */
+    /*Registrar pedido manualmente (Factory + Builder + Observer) */
     public void registrarPedido() {
         System.out.println("\n=== REGISTRAR PEDIDO ===");
+        // 1. Datos del cliente
         System.out.print("Nombre del cliente: ");
         String nombre = scanner.nextLine();
 
@@ -81,12 +78,14 @@ public class RestauranteControlador {
         int numeroMesa = Integer.parseInt(scanner.nextLine());
         Mesa mesa = new Mesa(numeroMesa, 4);
 
+        // 2. Crear pedido usando Factory
         Pedido pedido = PedidoFactory.crearPedido();
         pedido.setNombreCliente(nombre);
         pedido.setMesa(mesa);
 
         boolean agregarMas = false;
 
+        // 3. Agregar platos al pedido
         do {
             System.out.println("Seleccione un plato:");
             System.out.println("1. Pollo a la brasa");
@@ -107,6 +106,7 @@ public class RestauranteControlador {
                     continue;
             }
 
+            // Factory Method para crear el plato
             var plato = PlatoFactory.crearPlato(tipoPlato);
 
             System.out.print("Cantidad: ");
@@ -120,6 +120,7 @@ public class RestauranteControlador {
 
         } while (agregarMas);
 
+        // 4. Registrar pedido en el servicio
         pedidoService.registrarPedido(pedido);
         System.out.println("Pedido registrado correctamente. ID: " + pedido.getId());
     }
